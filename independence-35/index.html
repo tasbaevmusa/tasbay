@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Тәуелсіздікке 35 жыл</title>
-<meta name="claude:search" content="Вертикальный анимационный мультфильм 9:16 на казахском языке ко Дню независимости Казахстана: степь и батыры, Желтоқсан 1986, декларация 1990 года, карта, флаг и герб, Астана и Байтерек, финальное поздравление. Можно загрузить озвучку MP3, музыку и логотип, настроить тайминги сцен, перематывать, смотреть на весь экран и записать видео. Похоже на плеер с кинематографичной 2D-анимацией на Canvas.">
+<meta name="claude:search" content="Вертикальный анимационный мультфильм 9:16 на казахском языке ко Дню независимости Казахстана: степь и батыры, Желтоқсан 1986, декларация 1990 года, карта, флаг и герб, Астана и Байтерек, финальное поздравление. Озвучка на казахском встроена, можно заменить её своей MP3, добавить музыку и логотип, настроить тайминги сцен, перематывать, смотреть на весь экран и записать видео. Похоже на плеер с кинематографичной 2D-анимацией на Canvas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;0,900;1,600&display=swap" rel="stylesheet">
@@ -128,7 +128,7 @@ body.rec #hud{display:block}
     <summary>Озвучка и музыка</summary>
     <div class="pb">
       <div class="row">
-        <label class="btn">Загрузить озвучку MP3<input id="fVoice" type="file" accept="audio/*,.mp3"></label>
+        <label class="btn">Заменить озвучку MP3<input id="fVoice" type="file" accept="audio/*,.mp3"></label>
         <span class="file" id="nVoice"></span>
       </div>
       <div class="row" style="margin-top:8px">
@@ -138,7 +138,7 @@ body.rec #hud{display:block}
       <div class="f"><label for="vVol">Громкость голоса</label><span class="v" id="vVolV">100%</span><input id="vVol" type="range" min="0" max="150" value="100" style="grid-column:1/-1"></div>
       <div class="f"><label for="mVol">Громкость музыки</label><span class="v" id="mVolV">30%</span><input id="mVol" type="range" min="0" max="100" value="30" style="grid-column:1/-1"></div>
       <div class="f"><label for="off">Сдвиг озвучки (сек): плюс — голос начинается позже</label><input id="off" class="num" type="number" step="0.05" value="0" style="width:100px"></div>
-      <p class="note">Видео синхронизируется с голосом: если голос отстаёт или спешит, сдвиньте его здесь или подгоните сцены в «Таймингах».</p>
+      <p class="note">Озвучка уже встроена и выставлена по сценам. Свою можно загрузить вместо неё. Видео синхронизируется с голосом: если голос отстаёт или спешит, сдвиньте его здесь или подгоните сцены в «Таймингах».</p>
     </div>
   </details>
 
@@ -167,7 +167,7 @@ body.rec #hud{display:block}
       <div class="row">
         <button id="fit">Подогнать под длину озвучки</button>
         <button id="tap">Разметить касаниями</button>
-        <button id="resetT">Сбросить</button>
+        <button id="resetT">Сбросить под встроенную озвучку</button>
       </div>
       <p class="note" id="tapNote">«Разметить касаниями»: озвучка играет с начала, а вы касаетесь большой кнопки в момент, когда диктор начинает следующую фразу. После шести касаний сцены выстроятся точно по голосу.</p>
     </div>
@@ -216,8 +216,11 @@ const GREET2='Еліміз аман, жұртымыз тыныш, тәуелсі
 const NAMES=['Мечта об азаттық','Желтоқсан','Егемендік','Тәуелсіз Қазақстан','Рәміздер','35 жыл','Поздравление'];
 
 const DEF=[5,7,6,7,7,6,12];
-let DUR=DEF.slice(),B=[],TOTAL=50;
-try{const s=JSON.parse(localStorage.getItem('kz35-durs')||'null');if(Array.isArray(s)&&s.length===7&&s.every(x=>x>0.5&&x<60))DUR=s}catch(e){}
+/* тайминги под встроенную озвучку ElevenLabs */
+const VDUR=[4.18,6.67,5.69,6.95,6.74,4.54,15.23];
+const G1U=[0.43,1.0,1.32,1.69,2.17,2.39,3.36,3.87,4.27,4.46,4.84],G2U=[5.97,6.29,6.79,7.2,7.72,8.52,8.87];
+let DUR=VDUR.slice(),B=[],TOTAL=50;
+try{const s=JSON.parse(localStorage.getItem('kz35-durs2')||'null');if(Array.isArray(s)&&s.length===7&&s.every(x=>x>0.5&&x<60))DUR=s}catch(e){}
 function rebuild(){B=[0];DUR.forEach(d=>B.push(B[B.length-1]+d));TOTAL=B[7]}
 rebuild();
 const sceneAt=t=>{for(let i=0;i<7;i++)if(t<B[i+1])return i;return 6};
@@ -1007,13 +1010,13 @@ function s7(c,u,gt){
   ktext(c,'№2 ҚАЛАЛЫҚ ЕМХАНА',540,530,66,{u,t0:.8,fill:'#fff',w:900,st:.035,out:9.5});
   ornLine(c,540,578,600,seg(u,1.4,2.2)*(1-seg(u,9.4,9.9)));
   /* поздравление — слова появляются синхронно с голосом */
-  const a=1-seg(u,9.4,9.9);
+  const a=1-seg(u,9.45,9.9);
   if(a>0){font(c,600,46);c.textAlign='left';c.textBaseline='alphabetic';
-    const blocks=[[GREET1,1.8,6.3,'#ffffff'],[GREET2,6.6,9.2,GOLD]];let y=690;
+    const blocks=[[GREET1,G1U,'#ffffff'],[GREET2,G2U,GOLD]];let y=690;
     c.save();c.shadowColor='rgba(0,0,0,.6)';c.shadowBlur=12;
-    for(const [txt,t0,t1,col] of blocks){const lines=wrap(c,txt,880);let idx=0;const n=txt.split(' ').length;
+    for(const [txt,cue,col] of blocks){const lines=wrap(c,txt,880);let idx=0;
       for(const ln of lines){const ws=ln.split(' ');const lw=c.measureText(ln).width;let x=540-lw/2;
-        for(const wd of ws){const tw=t0+(t1-t0)*idx/n,p=eo(seg(u,tw,tw+.4));
+        for(const wd of ws){const tw=cue[Math.min(idx,cue.length-1)]-.05,p=eo(seg(u,tw,tw+.35));
           if(p>0){c.globalAlpha=p*a;c.fillStyle=col===GOLD?goldFill(c,y-40,y+6):col;c.fillText(wd,x,y+(1-p)*16)}
           x+=c.measureText(wd+' ').width;idx++}
         y+=62}
@@ -1138,7 +1141,7 @@ function marks(){const m=$('marks');m.innerHTML=B.slice(1,7).map(b=>`<b style="l
 function durUI(){
   $('durs').innerHTML=DUR.map((d,i)=>`<label>${i+1}. ${NAMES[i]}<input type="number" inputmode="decimal" step="0.1" min="1" max="40" value="${d.toFixed(2)}" data-i="${i}"></label>`).join('');
 }
-function setDurs(arr){DUR=arr.map(x=>Math.max(1,Math.round(x*100)/100));rebuild();try{localStorage.setItem('kz35-durs',JSON.stringify(DUR))}catch(e){}durUI();marks();seek(Math.min(T,TOTAL))}
+function setDurs(arr){DUR=arr.map(x=>Math.max(1,Math.round(x*100)/100));rebuild();try{localStorage.setItem('kz35-durs2',JSON.stringify(DUR))}catch(e){}durUI();marks();seek(Math.min(T,TOTAL))}
 $('durs').addEventListener('change',e=>{const i=+e.target.dataset.i;const v=parseFloat(e.target.value);if(!(v>0))return;const a=DUR.slice();a[i]=cl(v,1,40);setDurs(a)});
 
 /* кнопки */
@@ -1172,6 +1175,10 @@ $('fLogo').onchange=e=>{const f=e.target.files[0];if(!f)return;loadImg(f,(im,url
 $('rmLogo').onclick=()=>{LOGO=null;$('nLogo').textContent='';try{localStorage.removeItem('kz35-logo')}catch(x){}dirty=true};
 $('fEmb').onchange=e=>{const f=e.target.files[0];if(!f)return;loadImg(f,im=>{EMB=im;seek(B[4]+5.5);toast('Герб заменён')})};
 $('rmEmb').onclick=()=>{EMB=null;dirty=true};
+/* встроенная озвучка ElevenLabs */
+voice.src='voice.mp3';hasV=true;$('nVoice').textContent='Встроенная озвучка ElevenLabs (голос Adi)';
+voice.addEventListener('error',()=>{if(/voice\.mp3$/.test(voice.src)){hasV=false;$('nVoice').textContent=''}});
+voice.load();
 try{const u=localStorage.getItem('kz35-logo');if(u){const im=new Image();im.onload=()=>{LOGO=im;$('nLogo').textContent='сохранённый логотип';dirty=true};im.src=u}}catch(e){}
 $('vVol').oninput=e=>{e.target.style.setProperty('--p',e.target.value/1.5+'%');vVol=e.target.value/100;$('vVolV').textContent=e.target.value+'%';applyVol()};
 $('mVol').oninput=e=>{e.target.style.setProperty('--p',e.target.value+'%');mVol=e.target.value/100;$('mVolV').textContent=e.target.value+'%';applyVol()};
@@ -1182,7 +1189,7 @@ $('safeChk').onchange=e=>document.body.classList.toggle('safe',e.target.checked)
 /* тайминги */
 $('fit').onclick=()=>{if(!hasV||!voice.duration){toast('Сначала загрузите озвучку');return}
   const target=voice.duration+Math.max(0,offset)+1.2;const k=target/DUR.reduce((a,b)=>a+b,0);setDurs(DUR.map(d=>d*k));toast('Сцены подогнаны: всего '+TOTAL.toFixed(1)+' с')};
-$('resetT').onclick=()=>{setDurs(DEF.slice());toast('Тайминги сброшены')};
+$('resetT').onclick=()=>{setDurs(VDUR.slice());toast('Тайминги сброшены')};
 $('tap').onclick=()=>{if(!hasV||!voice.duration){toast('Сначала загрузите озвучку');return}
   ensureAC();mode='tap';tapMarks=[];tapIdx=0;voice.currentTime=0;voice.play().catch(()=>{});
   cover(`<div><h2>Разметка касаниями</h2><p>Касайтесь экрана в момент, когда диктор начинает следующую фразу.</p><p id="tapN" style="font-size:44px;font-weight:900;color:#FEC50C">Фраза 2 из 7</p><p>Осталось касаний: 6</p></div>`)};
