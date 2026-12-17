@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="UTF-8"><title>Countdown story</title>
+<style>
+  :root{--ink:#0B1530;--blue:#1A11F2;--blue2:#8C93FF}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#666;padding:40px;font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased}
+  .story{width:1080px;height:1920px;position:relative;overflow:hidden;color:#fff;
+    background:radial-gradient(900px 700px at 100% 0%,rgba(26,17,242,.55),transparent 70%),var(--ink)}
+  .abs{position:absolute}
+  .eyebrow{font-size:28px;font-weight:600;letter-spacing:6px;text-transform:uppercase;color:var(--blue2);display:flex;align-items:center;gap:24px}
+  .eyebrow::before{content:"";width:64px;height:3px;background:currentColor}
+  h1{font-weight:700;letter-spacing:-3px;line-height:1.04}
+  .wm{font-size:330px;font-weight:700;letter-spacing:-14px;color:transparent;-webkit-text-stroke:3px rgba(140,147,255,.22);line-height:1}
+</style></head><body>
+<section class="story" id="s1">
+  <div class="abs wm" style="right:-30px;bottom:90px">22.12</div>
+  <div class="abs" style="left:100px;top:170px"><img src="logo-white.png" style="height:54px"></div>
+
+  <div class="abs" style="left:100px;right:100px;top:340px">
+    <div class="eyebrow">Кері санақ</div>
+    <h1 style="font-size:104px;margin-top:44px">Кездесуге дейін<br>қалды</h1>
+  </div>
+  <!-- EMPTY: countdown sticker zone (~y 680-1020) -->
+
+  <div class="abs" style="left:100px;right:100px;top:1080px">
+    <div style="height:2px;background:rgba(255,255,255,.18)"></div>
+    <h1 style="font-size:76px;margin-top:70px;letter-spacing:-2px">Кездесуге<br>қатысасыз ба?</h1>
+  </div>
+  <!-- EMPTY: poll sticker zone (~y 1320-1640) -->
+
+  <div class="abs" style="left:100px;bottom:150px;font-size:28px;font-weight:500;letter-spacing:1px;opacity:.6">Yeonsung University · 22 желтоқсан · 14:00</div>
+</section>
+</body></html>
