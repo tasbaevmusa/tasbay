@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<title>VisaCentrum — Yeonsung University stories</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Noto+Sans+KR:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0A1A3F; --navy2:#13306E; --red:#E5383B; --blue:#2F6FED;
+    --sky:#EAF1FF; --white:#fff; --gold:#FFC857;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#222;font-family:'Montserrat','Inter',sans-serif;display:flex;flex-wrap:wrap;gap:40px;padding:40px}
+  .story{width:1080px;height:1920px;position:relative;overflow:hidden;color:var(--white);
+    background:radial-gradient(1200px 900px at 85% 10%, #1E4BAE 0%, transparent 60%),
+               radial-gradient(900px 900px at 0% 100%, #3A0F2A 0%, transparent 60%),
+               linear-gradient(160deg,var(--navy2),var(--navy) 60%);
+    padding:120px 90px 0;}
+  .story.light{color:var(--navy);
+    background:radial-gradient(1000px 800px at 100% 0%, #DCE7FF 0%, transparent 60%), #F7F9FF;}
+  .story.red{background:radial-gradient(1000px 900px at 90% 0%, #FF6B6B 0%, transparent 60%),linear-gradient(160deg,#E5383B,#9E1B2A);}
+
+  /* header */
+  .top{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:3}
+  .logo{display:flex;align-items:center;gap:18px;height:96px}
+  .logo img{height:96px;width:auto;border-radius:50%}
+  .logo .mark{width:96px;height:96px;border-radius:50%;background:var(--white);display:grid;place-items:center;
+    color:var(--navy);font-weight:900;font-size:40px;letter-spacing:-2px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+  .light .logo .mark{background:var(--navy);color:#fff}
+  .logo .name{font-weight:800;font-size:40px;letter-spacing:.5px}
+  .logo .name small{display:block;font-weight:600;font-size:22px;opacity:.7;letter-spacing:3px;text-transform:uppercase}
+  .pager{font-weight:700;font-size:26px;opacity:.6;letter-spacing:3px}
+
+  .chip{display:inline-flex;align-items:center;gap:14px;padding:18px 34px;border-radius:999px;font-weight:800;
+    font-size:32px;letter-spacing:2px;text-transform:uppercase;background:var(--red);color:#fff}
+  .chip.white{background:#fff;color:var(--navy)}
+  .chip.outline{background:transparent;border:3px solid currentColor}
+  .kr{font-family:'Noto Sans KR','WenQuanYi Zen Hei',sans-serif}
+
+  h1{font-weight:900;line-height:1.02;letter-spacing:-2px}
+  h2{font-weight:800;line-height:1.1;letter-spacing:-1px}
+  p.lead{font-size:44px;font-weight:500;line-height:1.35;opacity:.9}
+
+  /* decorative taegeuk circle */
+  .taegeuk{position:absolute;border-radius:50%;
+    background:linear-gradient(180deg,var(--red) 50%,var(--blue) 50%);opacity:.95}
+  .taegeuk::before,.taegeuk::after{content:"";position:absolute;width:50%;height:50%;border-radius:50%;top:25%}
+  .taegeuk::before{left:0;background:var(--red)}
+  .taegeuk::after{right:0;background:var(--blue)}
+  .ring{position:absolute;border-radius:50%;border:2px solid rgba(255,255,255,.12)}
+
+  .date-card{background:#fff;color:var(--navy);border-radius:48px;padding:50px 60px;display:flex;align-items:center;gap:50px;
+    box-shadow:0 30px 80px rgba(0,0,0,.35)}
+  .date-card .d{font-size:210px;font-weight:900;line-height:.85;color:var(--red);letter-spacing:-8px}
+  .date-card .m{font-size:58px;font-weight:800;line-height:1.05}
+  .date-card .m span{display:block;font-size:32px;font-weight:600;opacity:.6;margin-top:10px}
+
+  .list{display:flex;flex-direction:column;gap:30px;margin-top:70px}
+  .item{display:flex;align-items:center;gap:36px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.12);
+    border-radius:36px;padding:36px 40px;font-size:42px;font-weight:700;line-height:1.2}
+  .light .item{background:#fff;border:2px solid #E1E8F8;box-shadow:0 12px 30px rgba(10,26,63,.06)}
+  .item .ic{flex:0 0 100px;height:100px;border-radius:28px;background:var(--red);display:grid;place-items:center;font-size:52px}
+  .item .ic.b{background:var(--blue)}
+  .item small{display:block;font-size:30px;font-weight:500;opacity:.65;margin-top:6px}
+
+  .bottom{position:absolute;left:90px;right:90px;bottom:150px;z-index:3}
+  .swipe{font-size:34px;font-weight:700;opacity:.8;display:flex;align-items:center;gap:16px}
+  .sticker-zone{border:4px dashed rgba(255,255,255,.55);border-radius:40px;height:190px;display:grid;place-items:center;
+    font-size:30px;font-weight:600;opacity:.75;text-align:center;line-height:1.3}
+  .arrow{font-size:120px;line-height:1;text-align:center;animation:none}
+  .seats{display:flex;gap:22px;margin-top:60px;flex-wrap:wrap}
+  .seat{width:120px;height:120px;border-radius:30px;background:rgba(255,255,255,.95)}
+  .seat.taken{background:rgba(255,255,255,.18)}
+</style>
+</head>
+<body>
+
+<!-- ============ 1. HOOK ============ -->
+<section class="story" id="s1">
+  <div class="ring" style="width:1500px;height:1500px;right:-700px;top:-300px"></div>
+  <div class="ring" style="width:1100px;height:1100px;right:-500px;top:-100px"></div>
+  <div class="taegeuk" style="width:520px;height:520px;right:-120px;top:300px;transform:rotate(-30deg)"></div>
+
+  <div class="top">
+    <div class="logo"><!--LOGO--><div class="mark">VC</div><div class="name">VisaCentrum<small>Study abroad</small></div></div>
+    <div class="pager">1/6</div>
+  </div>
+
+  <div style="margin-top:300px;position:relative;z-index:2">
+    <div class="chip">🔥 Жаңалық</div>
+    <h1 style="font-size:140px;margin-top:40px">Кореядан<br>профессор<br><span style="color:var(--gold)">келеді!</span></h1>
+    <p class="lead" style="margin-top:50px;max-width:820px">Оңтүстік Кореяның <b>Yeonsung University</b> профессорымен жеке кездесу</p>
+  </div>
+
+  <div class="bottom">
+    <div class="date-card">
+      <div class="d">22</div>
+      <div class="m">желтоқсан<span>VisaCentrum кеңсесінде</span></div>
+    </div>
+    <div class="swipe" style="margin-top:60px">Толығырақ келесі стористе →</div>
+  </div>
+</section>
+
+<!-- ============ 2. WHO ============ -->
+<section class="story light" id="s2">
+  <div class="taegeuk" style="width:900px;height:900px;left:-450px;bottom:-250px;opacity:.08"></div>
+
+  <div class="top">
+    <div class="logo"><!--LOGO--><div class="mark">VC</div><div class="name">VisaCentrum<small>Study abroad</small></div></div>
+    <div class="pager">2/6</div>
+  </div>
+
+  <div style="margin-top:140px">
+    <div class="chip outline" style="color:var(--blue)">🇰🇷 Оңтүстік Корея</div>
+    <div class="kr" style="font-size:120px;font-weight:900;margin-top:60px;color:var(--red);letter-spacing:-2px">연성대학교</div>
+    <h1 style="font-size:118px;margin-top:20px">Yeonsung<br>University</h1>
+    <p class="lead" style="margin-top:50px;max-width:880px">
+      Университет өкілі — <b>профессор</b> Қазақстанға арнайы келіп, қазақстандық студенттермен <b>тікелей</b> кездеседі.
+    </p>
+  </div>
+
+  <div class="bottom">
+    <div style="background:var(--navy);color:#fff;border-radius:48px;padding:56px 60px">
+      <div style="font-size:34px;font-weight:600;opacity:.7;letter-spacing:2px;text-transform:uppercase">Бұл — мүмкіндік</div>
+      <div style="font-size:56px;font-weight:800;line-height:1.2;margin-top:18px">Сұрағыңызды делдалсыз, тікелей университеттің өзіне қойыңыз</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. WHAT YOU'LL LEARN ============ -->
+<section class="story" id="s3">
+  <div class="ring" style="width:1300px;height:1300px;left:-600px;top:-500px"></div>
+
+  <div class="top">
+    <div class="logo"><!--LOGO--><div class="mark">VC</div><div class="name">VisaCentrum<small>Study abroad</small></div></div>
+    <div class="pager">3/6</div>
+  </div>
+
+  <div style="margin-top:130px">
+    <h2 style="font-size:92px">Кездесуде<br>не білесіз? <span style="color:var(--gold)">💡</span></h2>
+    <div class="list">
+      <div class="item"><div class="ic">🎓</div><div>Оқуға түсу талаптары<small>қандай құжаттар керек</small></div></div>
+      <div class="item"><div class="ic b">💰</div><div>Гранттар мен жеңілдіктер<small>оқу ақысын қалай азайтуға болады</small></div></div>
+      <div class="item"><div class="ic">🗣️</div><div>Корей тілі курстары<small>тіл білмей бастауға бола ма</small></div></div>
+      <div class="item"><div class="ic b">🏠</div><div>Жатақхана мен Кореядағы өмір<small>шығындар, жұмыс, студенттік өмір</small></div></div>
+      <div class="item"><div class="ic">🛂</div><div>Студенттік виза<small>рәсімдеу қадамдары</small></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. WHY / FOR WHOM ============ -->
+<section class="story light" id="s4">
+  <div class="top">
+    <div class="logo"><!--LOGO--><div class="mark">VC</div><div class="name">VisaCentrum<small>Study abroad</small></div></div>
+    <div class="pager">4/6</div>
+  </div>
+
+  <div style="margin-top:170px">
+    <div class="chip">Кімге арналған?</div>
+    <h2 style="font-size:84px;margin-top:50px">Кореяда оқуды<br>армандайтындарға</h2>
+
+    <div class="list" style="margin-top:80px">
+      <div class="item"><div class="ic">✅</div><div>Мектеп түлектері мен студенттер</div></div>
+      <div class="item"><div class="ic b">✅</div><div>Ата-аналар</div></div>
+      <div class="item"><div class="ic">✅</div><div>K-культураны жақсы көретіндер 💜</div></div>
+      <div class="item"><div class="ic b">✅</div><div>Шетелде мансап құрғысы келетіндер</div></div>
+    </div>
+  </div>
+
+  <div class="bottom">
+    <p style="font-size:44px;font-weight:700;line-height:1.3">Профессорға сұрағыңызды <span style="color:var(--red)">өзіңіз</span> қойып, жауабын <span style="color:var(--red)">бірден</span> алыңыз 🙌</p>
+  </div>
+</section>
+
+<!-- ============ 5. URGENCY ============ -->
+<section class="story red" id="s5">
+  <div class="ring" style="width:1400px;height:1400px;right:-600px;top:-400px;border-color:rgba(255,255,255,.18)"></div>
+  <div class="ring" style="width:1000px;height:1000px;right:-400px;top:-200px;border-color:rgba(255,255,255,.18)"></div>
+
+  <div class="top">
+    <div class="logo"><!--LOGO--><div class="mark" style="color:var(--red)">VC</div><div class="name">VisaCentrum<small>Study abroad</small></div></div>
+    <div class="pager">5/6</div>
+  </div>
+
+  <div style="margin-top:200px;position:relative;z-index:2">
+    <div class="chip white" style="color:var(--red)">⚠️ Назар аударыңыз</div>
+    <h1 style="font-size:150px;margin-top:50px">Орындар<br>саны<br>шектеулі!</h1>
+    <p class="lead" style="margin-top:50px;max-width:860px">Кездесуге тек алдын ала тіркелгендер қатыса алады.</p>
+
+    <div class="seats">
+      <div class="seat taken"></div><div class="seat taken"></div><div class="seat taken"></div><div class="seat taken"></div><div class="seat taken"></div><div class="seat taken"></div>
+      <div class="seat taken"></div><div class="seat taken"></div><div class="seat"></div><div class="seat"></div><div class="seat"></div><div class="seat"></div>
+    </div>
+  </div>
+
+  <div class="bottom">
+    <div style="font-size:64px;font-weight:900;line-height:1.1">Тіркеліп<br>үлгеріңіз! ⏳</div>
+  </div>
+</section>
+
+<!-- ============ 6. CTA ============ -->
+<section class="story" id="s6">
+  <div class="taegeuk" style="width:620px;height:620px;right:-300px;top:1000px;transform:rotate(20deg);opacity:.9"></div>
+
+  <div class="top">
+    <div class="logo"><!--LOGO--><div class="mark">VC</div><div class="name">VisaCentrum<small>Study abroad</small></div></div>
+    <div class="pager">6/6</div>
+  </div>
+
+  <div style="margin-top:300px;position:relative;z-index:2">
+    <div class="chip">📍 Тіркелу ашық</div>
+    <h1 style="font-size:124px;margin-top:50px">Орныңызды<br>қазір<br>броньдаңыз</h1>
+
+    <div class="date-card" style="margin-top:70px">
+      <div class="d" style="font-size:170px">22</div>
+      <div class="m">желтоқсан<span>Yeonsung University × VisaCentrum</span></div>
+    </div>
+  </div>
+
+  <div class="bottom">
+    <div style="font-size:46px;font-weight:800;text-align:center;line-height:1.25">Тіркелу үшін осы сілтеме<br>арқылы өтіңіз 👇</div>
+    <div class="sticker-zone" style="margin-top:40px">🔗 Осы жерге Instagram-да<br>«Сілтеме» стикерін қойыңыз</div>
+  </div>
+</section>
+
+</body>
+</html>
