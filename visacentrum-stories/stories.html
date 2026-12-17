@@ -3,164 +3,144 @@
 <head>
 <meta charset="UTF-8">
 <title>Centrum.kz — Yeonsung University stories</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;700;900&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --ink:#0B1530; --blue:#1A11F2; --muted:#5B6478; --line:#DDE1EA;
-    --bg:#FFFFFF; --soft:#F4F6FA;
-  }
+  :root{--ink:#0B1530;--blue:#1A11F2;--blue2:#4B44FF;--muted:#5B6478;--line:#DDE1EA;--soft:#F2F4F8}
   *{box-sizing:border-box;margin:0;padding:0}
-  body{background:#333;font-family:'Inter',sans-serif;display:flex;flex-wrap:wrap;gap:40px;padding:40px;
-       -webkit-font-smoothing:antialiased}
-  .story{width:1080px;height:1920px;position:relative;overflow:hidden;background:var(--bg);color:var(--ink);
-    padding:170px 100px 0}
-  .story.dark{background:var(--ink);color:#fff}
-  .story.dark .muted{color:rgba(255,255,255,.62)}
-
-  .top{display:flex;align-items:center;justify-content:space-between;position:relative}
-  .top img{height:54px;display:block}
-  .pg{font-size:26px;font-weight:500;letter-spacing:2px;opacity:.5}
-
-  .eyebrow{font-size:28px;font-weight:600;letter-spacing:6px;text-transform:uppercase;color:var(--blue);
-    display:flex;align-items:center;gap:24px}
-  .eyebrow::before{content:"";width:64px;height:3px;background:currentColor}
-  .dark .eyebrow{color:#8C93FF}
-  h1{font-weight:700;letter-spacing:-3.5px;line-height:1.04}
-  h2{font-weight:700;letter-spacing:-2.5px;line-height:1.08}
-  .muted{color:var(--muted)}
-  .lead{font-size:42px;line-height:1.45;font-weight:400}
-  .rule{height:2px;background:var(--line)}
+  body{background:#666;font-family:'Inter',sans-serif;display:flex;flex-wrap:wrap;gap:40px;padding:40px;-webkit-font-smoothing:antialiased}
+  .story{width:1080px;height:1920px;position:relative;overflow:hidden;background:#fff;color:var(--ink)}
+  .abs{position:absolute}
+  .logo{height:54px;display:block}
+  .white-logo{filter:brightness(0) invert(1)}
+  .eyebrow{font-size:28px;font-weight:600;letter-spacing:6px;text-transform:uppercase}
   .kr{font-family:'Noto Sans KR','WenQuanYi Zen Hei',sans-serif}
-
-  .details{border-top:2px solid var(--line)}
-  .dark .details{border-color:rgba(255,255,255,.18)}
-  .details .row{display:flex;justify-content:space-between;align-items:baseline;padding:38px 0;border-bottom:2px solid var(--line)}
-  .dark .details .row{border-color:rgba(255,255,255,.18)}
-  .details .k{font-size:30px;font-weight:500;letter-spacing:3px;text-transform:uppercase}
-  .details .v{font-size:48px;font-weight:600;letter-spacing:-1px}
-
-  .num{display:flex;gap:44px;padding:36px 0;border-bottom:2px solid var(--line);align-items:flex-start}
-  .dark .num{border-color:rgba(255,255,255,.18)}
-  .num .n{font-size:32px;font-weight:600;color:var(--blue);min-width:60px;padding-top:8px;letter-spacing:1px}
-  .dark .num .n{color:#8C93FF}
-  .num .t{font-size:46px;font-weight:600;letter-spacing:-1px;line-height:1.2}
-  .num .t small{display:block;font-size:32px;font-weight:400;margin-top:10px;letter-spacing:0}
-
-  .foot{position:absolute;left:100px;right:100px;bottom:150px;display:flex;justify-content:space-between;
-    font-size:28px;font-weight:500;letter-spacing:1px}
-  .bar{position:absolute;left:0;top:0;bottom:0;width:14px;background:var(--blue)}
-  .grid-bg{position:absolute;inset:0;opacity:.06;
-    background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px);
-    background-size:90px 90px}
+  h1,h2{font-weight:700;letter-spacing:-3px;line-height:1.04}
+  .lead{font-size:42px;line-height:1.45}
+  .handle{font-size:28px;font-weight:500;letter-spacing:1px}
 </style>
 </head>
 <body>
 
-<!-- 1 · INVITATION -->
-<section class="story dark" id="s1">
-  <div class="grid-bg"></div><div class="bar"></div>
-  <div class="top"><img src="logo-white.png" alt="Centrum.kz"><div class="pg">01 / 06</div></div>
-
-  <div style="position:relative;margin-top:170px">
-    <div class="eyebrow">Шақыру</div>
-    <h1 style="font-size:100px;margin-top:56px">Yeonsung University<br>профессорымен<br>кездесу</h1>
-    <p class="lead muted" style="margin-top:48px;max-width:840px">Оңтүстік Кореядағы университет профессоры VisaCentrum кеңсесіне арнайы келеді.</p>
-  </div>
-
-  <div style="position:absolute;left:100px;right:100px;bottom:290px" class="details">
-    <div class="row"><span class="k muted">Күні</span><span class="v">22 желтоқсан</span></div>
-    <div class="row"><span class="k muted">Уақыты</span><span class="v">14:00</span></div>
-    <div class="row"><span class="k muted">Орны</span><span class="v">VisaCentrum кеңсесі</span></div>
-  </div>
-  <div class="foot muted"><span>@visacentrum.kz</span><span>Тіркелу міндетті</span></div>
-</section>
-
-<!-- 2 · UNIVERSITY -->
-<section class="story" id="s2">
-  <div class="bar"></div>
-  <div class="top"><img src="logo-dark.png" alt="Centrum.kz"><div class="pg">02 / 06</div></div>
-
-  <div style="margin-top:240px">
-    <div class="eyebrow">Университет</div>
-    <h1 style="font-size:132px;margin-top:56px">Yeonsung<br>University</h1>
-    <div class="kr muted" style="font-size:50px;font-weight:500;margin-top:30px;letter-spacing:2px">연성대학교 · Оңтүстік Корея</div>
-    <div class="rule" style="margin:80px 0 70px"></div>
-    <p class="lead" style="max-width:860px">Университет өкілі қазақстандық талапкерлермен және олардың ата-аналарымен <b>тікелей</b> кездесіп, оқуға түсу мәселелері бойынша кеңес береді.</p>
-  </div>
-
-  <div style="position:absolute;left:100px;right:100px;bottom:290px;background:var(--soft);padding:56px 60px;border-left:8px solid var(--blue)">
-    <div style="font-size:44px;font-weight:600;line-height:1.35;letter-spacing:-.5px">Сұрақтарыңызға университеттің өзінен, делдалсыз жауап алыңыз.</div>
-  </div>
-  <div class="foot muted"><span>@visacentrum.kz</span><span>22.12 · 14:00</span></div>
-</section>
-
-<!-- 3 · AGENDA -->
-<section class="story" id="s3">
-  <div class="bar"></div>
-  <div class="top"><img src="logo-dark.png" alt="Centrum.kz"><div class="pg">03 / 06</div></div>
-
-  <div style="margin-top:120px">
-    <div class="eyebrow">Кездесу бағдарламасы</div>
-    <h2 style="font-size:84px;margin-top:44px;margin-bottom:50px">Кездесуде<br>талқыланатын сұрақтар</h2>
-    <div style="border-top:2px solid var(--line)">
-      <div class="num"><div class="n">01</div><div class="t">Оқуға түсу талаптары<small class="muted">Қажетті құжаттар мен мерзімдер</small></div></div>
-      <div class="num"><div class="n">02</div><div class="t">Гранттар мен жеңілдіктер<small class="muted">Оқу ақысын төмендету мүмкіндіктері</small></div></div>
-      <div class="num"><div class="n">03</div><div class="t">Корей тілі бағдарламалары<small class="muted">Тілдік дайындық курстары</small></div></div>
-      <div class="num"><div class="n">04</div><div class="t">Жатақхана және тұрмыс<small class="muted">Кореядағы студенттік өмір мен шығындар</small></div></div>
-      <div class="num"><div class="n">05</div><div class="t">Студенттік виза<small class="muted">Рәсімдеу тәртібі</small></div></div>
+<!-- 1 · POSTER COVER: blue top block with giant date -->
+<section class="story" id="s1">
+  <div class="abs" style="inset:0 0 auto 0;height:1060px;background:var(--blue);color:#fff;padding:170px 100px 0">
+    <img class="logo white-logo" src="logo-white.png">
+    <div class="eyebrow" style="margin-top:150px;opacity:.75">Ашық кездесу · Тіркелу арқылы</div>
+    <div style="display:flex;align-items:flex-end;gap:40px;margin-top:20px">
+      <div style="font-size:400px;font-weight:700;letter-spacing:-22px;line-height:.82">22</div>
+      <div style="padding-bottom:30px">
+        <div style="font-size:64px;font-weight:600;letter-spacing:-1px">желтоқсан</div>
+        <div style="font-size:64px;font-weight:300;letter-spacing:-1px;opacity:.8">14:00</div>
+      </div>
     </div>
   </div>
-  <div class="foot muted"><span>@visacentrum.kz</span><span>22.12 · 14:00</span></div>
+  <div class="abs" style="left:100px;right:100px;top:1150px">
+    <h1 style="font-size:104px">Кореядан<br>профессор келеді</h1>
+    <p class="lead" style="color:var(--muted);margin-top:40px">Yeonsung University профессорымен VisaCentrum кеңсесінде жеке кездесу</p>
+  </div>
+  <div class="abs handle" style="left:100px;bottom:150px;color:var(--muted)">@visacentrum.kz</div>
 </section>
 
-<!-- 4 · AUDIENCE -->
-<section class="story dark" id="s4">
-  <div class="grid-bg"></div><div class="bar"></div>
-  <div class="top"><img src="logo-white.png" alt="Centrum.kz"><div class="pg">04 / 06</div></div>
+<!-- 2 · UNIVERSITY: dark, giant Korean watermark -->
+<section class="story" id="s2" style="background:var(--ink);color:#fff">
+  <div class="abs kr" style="right:-60px;top:330px;font-size:560px;font-weight:900;line-height:.95;writing-mode:vertical-rl;
+       color:transparent;-webkit-text-stroke:3px rgba(140,147,255,.28);letter-spacing:-10px">연성대</div>
+  <div class="abs" style="left:100px;top:170px"><img class="logo" src="logo-white.png"></div>
 
-  <div style="position:relative;margin-top:240px">
-    <div class="eyebrow">Кімге арналған</div>
-    <h2 style="font-size:84px;margin-top:50px;margin-bottom:80px">Кореяда білім алуды<br>жоспарлайтындарға</h2>
-    <div style="border-top:2px solid rgba(255,255,255,.18)">
-      <div class="num"><div class="n">01</div><div class="t">Мектеп түлектері</div></div>
-      <div class="num"><div class="n">02</div><div class="t">Колледж және ЖОО студенттері</div></div>
-      <div class="num"><div class="n">03</div><div class="t">Ата-аналар</div></div>
-      <div class="num"><div class="n">04</div><div class="t">Шетелде мансап құрғысы келетіндер</div></div>
+  <div class="abs" style="left:100px;right:100px;bottom:330px">
+    <div class="eyebrow" style="color:#8C93FF">Оңтүстік Корея</div>
+    <h1 style="font-size:150px;margin-top:40px;letter-spacing:-5px">Yeonsung<br>University</h1>
+    <div class="kr" style="font-size:54px;font-weight:300;margin-top:24px;opacity:.7;letter-spacing:6px">연성대학교</div>
+    <div style="height:2px;background:rgba(255,255,255,.2);margin:80px 0 60px"></div>
+    <p class="lead" style="opacity:.8;max-width:820px">Университет профессоры Қазақстанға арнайы келіп, талапкерлер мен ата-аналарға оқуға түсу бойынша кеңес береді.</p>
+  </div>
+  <div class="abs handle" style="left:100px;bottom:150px;opacity:.55">@visacentrum.kz</div>
+</section>
+
+<!-- 3 · AGENDA: grey background, card grid with line icons -->
+<section class="story" id="s3" style="background:var(--soft)">
+  <div class="abs" style="left:80px;right:80px;top:170px">
+    <img class="logo" src="logo-dark.png" style="margin-left:20px">
+    <h2 style="font-size:88px;margin:110px 20px 70px">Кездесуде<br>не білесіз?</h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px">
+      <div class="card"><svg viewBox="0 0 48 48"><path d="M4 18 24 8l20 10-20 10z"/><path d="M12 22v10c0 3 6 6 12 6s12-3 12-6V22"/></svg><b>Оқуға түсу талаптары</b><span>Құжаттар мен мерзімдер</span></div>
+      <div class="card"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17"/><path d="M24 14v20M29 18c-1-2-3-3-5-3-3 0-5 2-5 4 0 6 10 3 10 9 0 2-2 4-5 4-2 0-4-1-5-3"/></svg><b>Гранттар мен жеңілдіктер</b><span>Оқу ақысын төмендету</span></div>
+      <div class="card"><svg viewBox="0 0 48 48"><path d="M6 10h26v18H18l-8 6v-6H6z"/><path d="M36 18h6v16h-4v5l-6-5H22v-2"/></svg><b>Корей тілі</b><span>Тілдік дайындық курстары</span></div>
+      <div class="card"><svg viewBox="0 0 48 48"><path d="M6 22 24 8l18 14"/><path d="M10 19v21h28V19"/><path d="M20 40V28h8v12"/></svg><b>Жатақхана және тұрмыс</b><span>Студенттік өмір, шығындар</span></div>
+      <div class="card"><svg viewBox="0 0 48 48"><rect x="10" y="5" width="28" height="38" rx="3"/><circle cx="24" cy="20" r="6"/><path d="M17 34h14"/></svg><b>Студенттік виза</b><span>Рәсімдеу тәртібі</span></div>
+      <div class="card" style="background:var(--blue);color:#fff;border:none"><svg viewBox="0 0 48 48" style="stroke:#fff"><circle cx="24" cy="24" r="17"/><path d="M19 19c0-3 2-5 5-5s5 2 5 5c0 4-5 4-5 8M24 33v1"/></svg><b>Сұрақ-жауап</b><span style="color:rgba(255,255,255,.75)">Профессорға тікелей сұрақ</span></div>
     </div>
   </div>
-  <div class="foot muted"><span>@visacentrum.kz</span><span>22.12 · 14:00</span></div>
+  <div class="abs handle" style="left:100px;bottom:150px;color:var(--muted)">@visacentrum.kz</div>
+  <div class="abs handle" style="right:100px;bottom:150px;color:var(--muted)">22.12 · 14:00</div>
+  <style>
+    .card{background:#fff;border:2px solid #E3E7EF;border-radius:28px;padding:44px 40px;min-height:300px;display:flex;flex-direction:column}
+    .card svg{width:68px;height:68px;fill:none;stroke:var(--blue);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;margin-bottom:auto}
+    .card b{font-size:38px;font-weight:650;letter-spacing:-.5px;line-height:1.15;margin-top:40px}
+    .card span{font-size:28px;color:var(--muted);margin-top:12px}
+  </style>
 </section>
 
-<!-- 5 · LIMITED -->
-<section class="story" id="s5" style="background:var(--blue);color:#fff">
-  <div class="top"><img src="logo-white.png" alt="Centrum.kz" style="filter:brightness(0) invert(1)"><div class="pg">05 / 06</div></div>
-
-  <div style="margin-top:340px">
-    <div class="eyebrow" style="color:#fff">Маңызды ақпарат</div>
-    <h1 style="font-size:150px;margin-top:56px">Орындар<br>саны<br>шектеулі</h1>
-    <div style="height:2px;background:rgba(255,255,255,.35);margin:90px 0 70px"></div>
-    <p class="lead" style="max-width:860px;opacity:.9">Кездесуге тек алдын ала тіркелген қатысушылар қабылданады.</p>
-    <p style="font-size:56px;font-weight:700;margin-top:60px;letter-spacing:-1px">Тіркеліп үлгеріңіз.</p>
-  </div>
-  <div class="foot" style="opacity:.7"><span>@visacentrum.kz</span><span>22.12 · 14:00</span></div>
-</section>
-
-<!-- 6 · REGISTRATION -->
-<section class="story" id="s6">
-  <div class="bar"></div>
-  <div class="top"><img src="logo-dark.png" alt="Centrum.kz"><div class="pg">06 / 06</div></div>
-
-  <div style="margin-top:180px">
-    <div class="eyebrow">Тіркелу</div>
-    <h1 style="font-size:112px;margin-top:56px">Орныңызды<br>алдын ала<br>брондаңыз</h1>
-    <div class="details" style="margin-top:80px">
-      <div class="row"><span class="k muted">Күні</span><span class="v">22 желтоқсан</span></div>
-      <div class="row"><span class="k muted">Уақыты</span><span class="v">14:00</span></div>
-      <div class="row"><span class="k muted">Спикер</span><span class="v">Yeonsung University</span></div>
+<!-- 4 · AUDIENCE: white, centred question + tags -->
+<section class="story" id="s4">
+  <div class="abs" style="left:0;right:0;top:170px;display:flex;justify-content:center"><img class="logo" src="logo-dark.png"></div>
+  <div class="abs" style="left:100px;right:100px;top:560px;text-align:center">
+    <div class="eyebrow" style="color:var(--blue)">Кездесу кімге арналған</div>
+    <h1 style="font-size:122px;margin-top:50px">Кореяда<br>оқығыңыз<br>келе ме?</h1>
+    <div style="width:120px;height:6px;background:var(--blue);margin:80px auto"></div>
+    <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:22px">
+      <span class="tag">Мектеп түлектері</span>
+      <span class="tag">Студенттер</span>
+      <span class="tag">Ата-аналар</span>
+      <span class="tag">Шетелде мансап құрғысы келетіндер</span>
     </div>
-    <p style="font-size:44px;font-weight:600;margin-top:80px;letter-spacing:-.5px">Тіркелу үшін төмендегі сілтеме арқылы өтіңіз</p>
+  </div>
+  <div class="abs handle" style="left:0;right:0;bottom:150px;text-align:center;color:var(--muted)">@visacentrum.kz</div>
+  <style>.tag{border:2px solid var(--ink);border-radius:999px;padding:22px 40px;font-size:36px;font-weight:550}</style>
+</section>
+
+<!-- 5 · LIMITED: near-black, centred, blue accent bar -->
+<section class="story" id="s5" style="background:#05070F;color:#fff">
+  <div class="abs" style="left:0;right:0;top:170px;display:flex;justify-content:center"><img class="logo" src="logo-white.png"></div>
+  <div class="abs" style="left:90px;right:90px;top:50%;transform:translateY(-50%);text-align:center">
+    <div class="eyebrow" style="color:#8C93FF">Назар аударыңыз</div>
+    <h1 style="font-size:142px;margin-top:60px;letter-spacing:-5px">Орындар<br>саны<br><span style="color:var(--blue2)">шектеулі</span></h1>
+    <p class="lead" style="margin:80px auto 0;max-width:800px;opacity:.7">Кездесуге тек алдын ала тіркелген қатысушылар қабылданады</p>
+    <div style="margin:90px auto 0;display:inline-block;background:var(--blue);padding:34px 70px;border-radius:999px;font-size:44px;font-weight:650">Тіркеліп үлгеріңіз</div>
+  </div>
+  <div class="abs handle" style="left:0;right:0;bottom:150px;text-align:center;opacity:.5">22 желтоқсан · 14:00</div>
+</section>
+
+<!-- 6 · REGISTRATION: ticket, empty bottom for link sticker -->
+<section class="story" id="s6" style="background:var(--blue);color:#fff">
+  <div class="abs" style="left:100px;top:170px"><img class="logo white-logo" src="logo-white.png"></div>
+  <div class="abs" style="left:100px;right:100px;top:360px">
+    <h1 style="font-size:108px">Орныңызды<br>брондаңыз</h1>
+  </div>
+  <div class="abs" style="left:100px;right:100px;top:700px">
+    <div class="ticket">
+      <div style="padding:60px 60px 50px">
+        <div class="eyebrow" style="color:var(--blue);font-size:24px">Шақыру билеті</div>
+        <div style="font-size:56px;font-weight:700;letter-spacing:-1.5px;margin-top:24px;line-height:1.1">Yeonsung University<br>профессорымен кездесу</div>
+      </div>
+      <div class="perf"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;padding:46px 60px 56px">
+        <div><div class="tk">Күні</div><div class="tv">22 желтоқсан</div></div>
+        <div><div class="tk">Уақыты</div><div class="tv">14:00</div></div>
+        <div style="grid-column:1/3;margin-top:36px"><div class="tk">Орны</div><div class="tv">VisaCentrum кеңсесі</div></div>
+      </div>
+    </div>
+    <p style="font-size:42px;font-weight:600;margin-top:70px;text-align:center">Тіркелу үшін төмендегі сілтеме арқылы өтіңіз</p>
   </div>
   <!-- bottom area intentionally left empty for the Instagram link sticker -->
+  <style>
+    .ticket{background:#fff;color:var(--ink);border-radius:36px;position:relative}
+    .perf{position:relative;border-top:4px dashed #D5D9E3;margin:0 40px}
+    .perf::before,.perf::after{content:"";position:absolute;top:-34px;width:64px;height:64px;border-radius:50%;background:var(--blue)}
+    .perf::before{left:-74px}.perf::after{right:-74px}
+    .tk{font-size:26px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--muted)}
+    .tv{font-size:46px;font-weight:650;margin-top:10px;letter-spacing:-.5px}
+  </style>
 </section>
 
 </body>
