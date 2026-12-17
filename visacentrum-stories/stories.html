@@ -6,7 +6,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Noto+Sans+KR:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
   :root{
-    --navy:#0A1A3F; --navy2:#13306E; --red:#E5383B; --blue:#2F6FED;
+    --navy:#0A1A3F; --navy2:#13306E; --red:#E5383B; --blue:#2B22F0;
     --sky:#EAF1FF; --white:#fff; --gold:#FFC857;
   }
   *{box-sizing:border-box;margin:0;padding:0}
@@ -23,7 +23,9 @@
   /* header */
   .top{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:3}
   .logo{display:flex;align-items:center;gap:18px;height:96px}
-  .logo img{height:96px;width:auto;border-radius:50%}
+  .logo{background:#fff;padding:24px 38px;border-radius:999px;height:auto;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+  .logo img{height:58px;width:auto;display:block}
+  .light .logo{background:transparent;box-shadow:none;padding:24px 0}
   .logo .mark{width:96px;height:96px;border-radius:50%;background:var(--white);display:grid;place-items:center;
     color:var(--navy);font-weight:900;font-size:40px;letter-spacing:-2px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
   .light .logo .mark{background:var(--navy);color:#fff}
@@ -53,6 +55,7 @@
     box-shadow:0 30px 80px rgba(0,0,0,.35)}
   .date-card .d{font-size:210px;font-weight:900;line-height:.85;color:var(--red);letter-spacing:-8px}
   .date-card .m{font-size:58px;font-weight:800;line-height:1.05}
+  .date-card .m .t{display:block;font-size:50px;font-weight:800;color:var(--blue);margin-top:8px}
   .date-card .m span{display:block;font-size:32px;font-weight:600;opacity:.6;margin-top:10px}
 
   .list{display:flex;flex-direction:column;gap:30px;margin-top:70px}
@@ -82,7 +85,7 @@
   <div class="taegeuk" style="width:520px;height:520px;right:-120px;top:300px;transform:rotate(-30deg)"></div>
 
   <div class="top">
-    <div class="logo"><!--LOGO--><div class="mark">VC</div><div class="name">VisaCentrum<small>Study abroad</small></div></div>
+    <div class="logo"><img src="logo-dark.png" alt="Centrum.kz"></div>
     <div class="pager">1/6</div>
   </div>
 
@@ -95,7 +98,7 @@
   <div class="bottom">
     <div class="date-card">
       <div class="d">22</div>
-      <div class="m">желтоқсан<span>VisaCentrum кеңсесінде</span></div>
+      <div class="m">желтоқсан<b class="t">сағат 14:00</b><span>VisaCentrum кеңсесінде</span></div>
     </div>
     <div class="swipe" style="margin-top:60px">Толығырақ келесі стористе →</div>
   </div>
@@ -106,7 +109,7 @@
   <div class="taegeuk" style="width:900px;height:900px;left:-450px;bottom:-250px;opacity:.08"></div>
 
   <div class="top">
-    <div class="logo"><!--LOGO--><div class="mark">VC</div><div class="name">VisaCentrum<small>Study abroad</small></div></div>
+    <div class="logo"><img src="logo-dark.png" alt="Centrum.kz"></div>
     <div class="pager">2/6</div>
   </div>
 
@@ -132,7 +135,7 @@
   <div class="ring" style="width:1300px;height:1300px;left:-600px;top:-500px"></div>
 
   <div class="top">
-    <div class="logo"><!--LOGO--><div class="mark">VC</div><div class="name">VisaCentrum<small>Study abroad</small></div></div>
+    <div class="logo"><img src="logo-dark.png" alt="Centrum.kz"></div>
     <div class="pager">3/6</div>
   </div>
 
@@ -151,7 +154,7 @@
 <!-- ============ 4. WHY / FOR WHOM ============ -->
 <section class="story light" id="s4">
   <div class="top">
-    <div class="logo"><!--LOGO--><div class="mark">VC</div><div class="name">VisaCentrum<small>Study abroad</small></div></div>
+    <div class="logo"><img src="logo-dark.png" alt="Centrum.kz"></div>
     <div class="pager">4/6</div>
   </div>
 
@@ -178,7 +181,7 @@
   <div class="ring" style="width:1000px;height:1000px;right:-400px;top:-200px;border-color:rgba(255,255,255,.18)"></div>
 
   <div class="top">
-    <div class="logo"><!--LOGO--><div class="mark" style="color:var(--red)">VC</div><div class="name">VisaCentrum<small>Study abroad</small></div></div>
+    <div class="logo"><img src="logo-dark.png" alt="Centrum.kz"></div>
     <div class="pager">5/6</div>
   </div>
 
@@ -203,7 +206,7 @@
   <div class="taegeuk" style="width:620px;height:620px;right:-300px;top:1000px;transform:rotate(20deg);opacity:.9"></div>
 
   <div class="top">
-    <div class="logo"><!--LOGO--><div class="mark">VC</div><div class="name">VisaCentrum<small>Study abroad</small></div></div>
+    <div class="logo"><img src="logo-dark.png" alt="Centrum.kz"></div>
     <div class="pager">6/6</div>
   </div>
 
@@ -213,7 +216,7 @@
 
     <div class="date-card" style="margin-top:70px">
       <div class="d" style="font-size:170px">22</div>
-      <div class="m">желтоқсан<span>Yeonsung University × VisaCentrum</span></div>
+      <div class="m">желтоқсан<b class="t">сағат 14:00</b><span>Yeonsung × VisaCentrum</span></div>
     </div>
   </div>
 
