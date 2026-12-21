@@ -74,7 +74,7 @@ def gradient(w, h, top, bot):
     g = (a * (1 - t) + b * t).repeat(w, 1).astype(np.uint8)
     return Image.fromarray(g, 'RGB')
 
-def big_text(txt, maxw=650):
+def big_text(txt, maxw=560):
     size = 92
     while True:
         f = font('Black', size); bb = f.getbbox(txt)
@@ -98,7 +98,9 @@ def big_text(txt, maxw=650):
 
 # ---------- layout chunks ----------
 SPACE = F_SMALL.getlength(' ')
-LINE_H = 46; MAXW = 620; CENTER_Y = 800
+# Instagram Reels safe zone (720x1280): keep text within x 40..640, y 150..980
+TX = 340  # text centre x, nudged left of the right-hand button column
+LINE_H = 46; MAXW = 560; CENTER_Y = 790
 chunks = []
 for parts in CHUNKS:
     lines = []  # each: ('s', [(img,pad,w,t)]) or ('b', img,pad,hh,t)
@@ -125,13 +127,13 @@ for parts in CHUNKS:
     for l, hh in zip(lines, hs):
         if l[0] == 's':
             tw = sum(x[2] for x in l[1]) + SPACE * (len(l[1]) - 1)
-            x = W / 2 - tw / 2
+            x = TX - tw / 2
             for img, pad, ww, t in l[1]:
                 items.append(('s', img, int(x - pad), int(y + (LINE_H - 36) / 2 - pad - 4), t))
                 x += ww + SPACE
         else:
             img, pad = l[1], l[2]
-            items.append(('b', img, int(W / 2 - img.width / 2), int(y + hh / 2 - img.height / 2), l[4]))
+            items.append(('b', img, int(TX - img.width / 2), int(y + hh / 2 - img.height / 2), l[4]))
         y += hh
     chunks.append({'start': start, 'lastend': lastend, 'items': items})
 starts = sorted([c['start'] for c in chunks] + [l[0] for l in LISTS] + [PILL_T])
@@ -167,7 +169,7 @@ def make_item(txt):
 lists = []
 for t0, t1, its in LISTS:
     lists.append((t0, t1, [(make_item(txt), t) for txt, t in its]))
-LX = 46; LY = 690; LSTEP = 68
+LX = 46; LY = 680; LSTEP = 66
 
 def pill():
     a = 'медицинский центр '; b = 'DAMED'
@@ -182,15 +184,17 @@ def pill():
     d.text((28, h // 2), a, font=F_PILL, fill='white', anchor='lm')
     d.text((28 + wa, h // 2), b, font=F_PILL_B, fill=(255, 110, 195), anchor='lm')
     return {'w': w, 'h': h, 'mask': mask, 'tint': Image.new('RGBA', (w, h), (70, 12, 45, 255)), 'fg': fg}
-PILL = pill(); PILL_Y = 1075
+PILL = pill(); PILL_Y = 895
 
 # ---------- camera zoom ----------
 # 0-10 s: slow push-in. Then every ~7 s the camera smoothly switches between
 # a close and a wide framing (snapped to the nearest pause in speech when one
 # is within 1 s), with a gentle drift during each hold so it never freezes.
-INTRO_END = 10.0; INTRO_Z = 1.12
-Z_IN, Z_OUT, DRIFT, TRANS = 1.17, 1.0, 0.025, 1.1
-ANCHOR = (360, 430)  # face
+# The source has a lot of headroom, so the frame is always cropped a little
+# (wide = Z_START/Z_OUT, close = Z_IN), with the eyes kept on the upper third.
+INTRO_END = 10.0; Z_START = 1.22; INTRO_Z = 1.36
+Z_IN, Z_OUT, DRIFT, TRANS = 1.40, 1.22, 0.02, 1.1
+EYES = (360, 510); EYE_LINE = 0.33
 PAUSES = [s['start'] for s in segs]
 SWITCHES = []
 t = INTRO_END + 7
@@ -200,7 +204,7 @@ while t < SRC_DUR - 2:
 def ease_io(x): x = max(0, min(1, x)); return x * x * x * (x * (x * 6 - 15) + 10)
 def zlevel(t):
     if t <= INTRO_END:
-        return 1 + (INTRO_Z - 1) * ease_io(t / INTRO_END)
+        return Z_START + (INTRO_Z - Z_START) * ease_io(t / INTRO_END)
     # hold levels: intro hold is close (continues from intro), then alternate
     bounds = [INTRO_END] + SWITCHES + [DUR]
     levels = [INTRO_Z] + [(Z_OUT if i % 2 == 0 else Z_IN) for i in range(len(SWITCHES))]
@@ -215,10 +219,10 @@ def zlevel(t):
             return at(i, t)
 def zoom(frame, t):
     z = zlevel(t)
-    if z <= 1.0005: return frame.copy()
     w, h = W / z, H / z
-    x0 = min(max(ANCHOR[0] - w / 2, 0), W - w); y0 = min(max(ANCHOR[1] - h * 0.40, 0), H - h)
-    return frame.resize((W, H), Image.BICUBIC, box=(x0, y0, x0 + w, y0 + h))
+    x0 = min(max(EYES[0] - w / 2, 0), W - w); y0 = min(max(EYES[1] - h * EYE_LINE, 0), H - h)
+    im = frame.resize((W, H), Image.LANCZOS, box=(x0, y0, x0 + w, y0 + h))
+    return im.filter(ImageFilter.UnsharpMask(radius=1.2, percent=45, threshold=2))
 
 # ---------- animation ----------
 def ease_out(x): x = max(0, min(1, x)); return 1 - (1 - x) ** 3
@@ -271,7 +275,7 @@ def draw(frame, t):
             glass(frame, x, LY + i * LSTEP, el, p * out)
     if t >= PILL_T - 0.05:
         p = ease_out((t - PILL_T) / 0.4)
-        glass(frame, W / 2 - PILL['w'] / 2, PILL_Y + 20 * (1 - p), PILL, p)
+        glass(frame, TX - PILL['w'] / 2, PILL_Y + 20 * (1 - p), PILL, p)
     frame = frame.convert('RGBA'); frame.alpha_composite(ov)
     return frame.convert('RGB')
 
