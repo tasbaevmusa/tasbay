@@ -224,6 +224,32 @@ def zoom(frame, t):
     im = frame.resize((W, H), Image.LANCZOS, box=(x0, y0, x0 + w, y0 + h))
     return im.filter(ImageFilter.UnsharpMask(radius=1.2, percent=45, threshold=2))
 
+# ---------- light retouch / grade (applied to the source frame, under the text) ----------
+import cv2
+_yy, _xx = np.mgrid[0:H, 0:W].astype(np.float32)
+FACE_ELLIPSE = np.exp(-(((_xx - 360) / 210) ** 2 + ((_yy - 505) / 250) ** 2) ** 2)[..., None]
+RX0, RX1, RY0, RY1 = 120, 600, 230, 800
+def grade(frame):
+    a = np.asarray(frame)
+    # skin-tone mask inside the face area: follows the face, leaves hair/background alone
+    ycc = cv2.cvtColor(a, cv2.COLOR_RGB2YCrCb)
+    cr = ycc[..., 1].astype(np.float32); cb = ycc[..., 2].astype(np.float32)
+    skin = np.clip((cr - 132) / 8, 0, 1) * np.clip((180 - cr) / 8, 0, 1) * np.clip((cb - 80) / 8, 0, 1) * np.clip((135 - cb) / 8, 0, 1)
+    skin = cv2.GaussianBlur(skin, (0, 0), 9)[..., None] * FACE_ELLIPSE
+    f = a.astype(np.float32) / 255
+    # gentle skin smoothing (edge-preserving) in the face region only
+    sub = a[RY0:RY1, RX0:RX1]
+    sm = cv2.bilateralFilter(sub, 0, 22, 5).astype(np.float32) / 255
+    m = skin[RY0:RY1, RX0:RX1] * 0.55
+    f[RY0:RY1, RX0:RX1] = f[RY0:RY1, RX0:RX1] * (1 - m) + sm * m
+    # brighten the face a little (lift toward white, keeps highlights from clipping)
+    f = f + skin * 0.13 * (1 - f) * (0.6 + 0.4 * f)
+    # global: slight lift, soft contrast, a touch of warmth
+    f = f ** 0.96
+    f = f * 0.88 + (0.5 - 0.5 * np.cos(np.pi * np.clip(f, 0, 1))) * 0.12
+    f[..., 0] *= 1.015; f[..., 2] *= 0.985
+    return Image.fromarray((np.clip(f, 0, 1) * 255 + 0.5).astype(np.uint8), 'RGB')
+
 # ---------- animation ----------
 def ease_out(x): x = max(0, min(1, x)); return 1 - (1 - x) ** 3
 def back(x):
@@ -263,7 +289,7 @@ def draw(frame, t):
                 else: im = img
                 im = put_alpha(im, a)
                 ov.alpha_composite(im, (int(x + img.width / 2 - im.width / 2), int(y + img.height / 2 - im.height / 2)))
-    frame = zoom(frame, t)
+    frame = zoom(grade(frame), t)
     for t0, t1, its in lists:
         if not (t0 - 0.1 <= t < t1 + 0.3): continue
         out = 1 - ease_out((t - t1) / 0.3) if t >= t1 else 1

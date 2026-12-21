@@ -4,7 +4,7 @@ SR = 44100
 DUR = float(sys.argv[2]) if len(sys.argv) > 2 else 96.0
 OUT = sys.argv[1]
 rng = np.random.default_rng(7)
-BPM = 66; BEAT = 60 / BPM; BAR = 4 * BEAT
+BPM = 54; BEAT = 60 / BPM; BAR = 4 * BEAT
 N = int(DUR * SR) + SR * 4
 L = np.zeros(N); R = np.zeros(N)
 
@@ -48,7 +48,7 @@ CH = [
     (31, [62, 66, 67, 71, 74], [43, 50, 54, 59]),   # Gmaj7
     (33, [61, 64, 69, 71, 76], [45, 52, 57, 61]),   # A(add9)
 ]
-ARP = [0, 2, 3, 1, 4, 2, 3, 1]  # indices into right-hand chord, 8th notes
+ARP = [0, 2, 4, 3]  # indices into right-hand chord, one note per beat (slow)
 MEL = {  # sparse melody (bar index mod 8 -> list of (beat, midi))
     2: [(0, 78), (2, 76)], 3: [(0, 76), (2.5, 73)],
     6: [(0, 81), (1.5, 78), (3, 76)], 7: [(0, 73), (2, 76)],
@@ -59,11 +59,11 @@ while t < DUR:
     intro = min(1, bar / 2 + 0.35)
     add(L, R, piano(root, BAR * 1.2, 0.55 * intro), t, -0.2)
     add(L, R, piano(root + 12, BAR * 1.0, 0.3 * intro), t + BEAT * 2, -0.1)
-    add(L, R, pad(padn, BAR + 1.6, 0.20), t - 0.8, 0.0)
+    add(L, R, pad(padn, BAR + 1.6, 0.26), t - 0.8, 0.0)
     for i, idx in enumerate(ARP):
         v = (0.22 if i % 2 == 0 else 0.16) * intro * rng.uniform(0.85, 1.1)
         hum = rng.normal(0, 0.008)
-        add(L, R, piano(rh[idx], BEAT * 2.2, v), t + i * BEAT / 2 + hum, 0.25 * (idx - 2) / 2)
+        add(L, R, piano(rh[idx], BEAT * 3.0, v), t + i * BEAT + hum, 0.25 * (idx - 2) / 2)
     if bar >= 4:
         for b, m in MEL.get(bar % 8, []):
             add(L, R, piano(m, BEAT * 3, 0.28), t + b * BEAT + rng.normal(0, 0.01), 0.1)
