@@ -6,6 +6,11 @@
     "render": "remotion render NaramedReel out/naramed-reel.mp4"
   },
   "dependencies": {
+    "@fontsource/bad-script": "^5.3.1",
+    "@fontsource/caveat": "^5.3.1",
+    "@fontsource/marck-script": "^5.3.1",
+    "@fontsource/oswald": "^5.3.1",
+    "@fontsource/rubik": "^5.3.1",
     "@remotion/cli": "^4.0.550",
     "@types/react": "^19.3.4",
     "react": "^19.3.1",
