@@ -62,10 +62,10 @@ export const Subtitles: React.FC = () => {
       <div
         style={{
           background: '#fff',
-          color: '#111',
+          color: '#0F1B2D',
           fontFamily: SANS,
-          fontWeight: 500,
-          fontSize: 54,
+          fontWeight: 600,
+          fontSize: 50,
           lineHeight: 1.18,
           padding: '8px 22px 12px',
           borderRadius: 4,
@@ -83,11 +83,11 @@ export const Subtitles: React.FC = () => {
             <span key={i} style={{opacity: spoken ? 1 : 0.35}}>
               {i > 0 ? ' ' : ''}
               {w}
-              {i === 0 && page.emoji && words.length === 1 ? ` ${page.emoji}` : ''}
+              
             </span>
           );
         })}
-        {page.emoji && words.length > 1 ? ` ${page.emoji}` : ''}
+        
       </div>
     </div>
   );

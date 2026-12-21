@@ -127,8 +127,8 @@ const SmallEye: React.FC<{x: number; s: number; blink: number; tired: number; re
   const open = Math.max(0.05, 1 - blink) * (1 - tired * 0.45);
   return (
     <g transform={`translate(${x} 8) scale(${s} 1)`}>
-      <ellipse rx={17} ry={13 * open} fill={red > 0.2 ? '#F9C9C4' : '#fff'} />
-      {open > 0.2 && <circle cx={lookX} cy={lookY} r={8 * Math.min(1, open * 1.3)} fill={P.hair} />}
+      <ellipse rx={14} ry={10 * open} fill={red > 0.2 ? '#F9C9C4' : '#fff'} />
+      {open > 0.2 && <circle cx={lookX} cy={lookY} r={6.5 * Math.min(1, open * 1.3)} fill={P.hair} />}
       <path d={`M -19 ${-12 * open + 1} Q 0 ${-17 * open} 19 ${-12 * open + 1}`} stroke={P.hair} strokeWidth={5} fill="none" strokeLinecap="round" />
       {tired > 0.1 && <path d="M -16 20 Q 0 27 16 20" stroke="#B9695A" strokeWidth={4} fill="none" opacity={tired} strokeLinecap="round" />}
       {red > 0.2 && <path d="M -14 2 l 6 -3 M 10 3 l 5 -4" stroke={P.red} strokeWidth={2.5} opacity={red} />}
@@ -152,7 +152,7 @@ export const Person: React.FC<PersonProps> = ({
   armsDown = false,
   shirt = P.shirt,
 }) => {
-  const browL = tired * 10;
+  const browL = tired * 4;
   return (
     <g>
       {/* body */}
@@ -200,14 +200,14 @@ export const Person: React.FC<PersonProps> = ({
         <path d="M -118 -20 C -125 -125 -20 -165 75 -130 C 45 -108 10 -95 -35 -88 C -70 -84 -100 -60 -118 -20 Z" fill={P.hair} />
         <path d="M 60 -120 C 110 -90 112 -30 100 0 L 82 -10 C 88 -60 70 -95 40 -110 Z" fill={P.hair} />
         {/* brows */}
-        <path d={`M -100 ${-30 + browL * 0.3} L -62 ${-36 - browL}`} stroke={P.hair} strokeWidth={8} strokeLinecap="round" />
-        <path d={`M -38 ${-36 - browL} L 12 ${-30 + browL * 0.3}`} stroke={P.hair} strokeWidth={8} strokeLinecap="round" />
+        <path d={`M -100 ${-30 + browL * 0.3} L -62 ${-36 - browL}`} stroke={P.hair} strokeWidth={5} strokeLinecap="round" />
+        <path d={`M -38 ${-36 - browL} L 12 ${-30 + browL * 0.3}`} stroke={P.hair} strokeWidth={5} strokeLinecap="round" />
         <SmallEye x={-80} s={0.82} blink={blink} tired={tired} red={red} lookX={lookX} lookY={lookY} />
         <SmallEye x={-12} s={1} blink={blink} tired={tired} red={red} lookX={lookX} lookY={lookY} />
         {/* nose */}
         <path d="M -102 30 Q -122 58 -98 66" stroke={P.skinSh} strokeWidth={7} fill="none" strokeLinecap="round" />
         {/* mouth */}
-        <path d={`M -88 92 Q -62 ${92 + (smile - 0.3) * 22} -38 90`} stroke="#9E4B3A" strokeWidth={6} fill="none" strokeLinecap="round" />
+        <path d={`M -88 92 Q -62 ${92 + (smile - 0.3) * 6} -38 90`} stroke="#8E5444" strokeWidth={4} opacity={0.7} fill="none" strokeLinecap="round" />
         {/* screen light on face */}
         {phone && !armsDown && <path d="M -112 -60 L -40 -60 L -40 130 L -112 130 Z" fill={P.screen} opacity={0.18 * beam} />}
       </g>

@@ -1,6 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame} from 'remotion';
-import {FlatEye, FlatPhone, Lightning, Person, Stopwatch, Tree, WallClock} from './Art';
+import {FlatPhone, Person, Stopwatch, Tree, WallClock} from './Art';
+import {Eye, Eyeball3D} from './RealEye';
 import {BIG, Big, BigSwap, P, SCRIPT, Script, clamp, ease, easeIO, ramp, sec, useSpr} from './theme';
 
 /* ---------- helpers ---------- */
@@ -53,16 +54,17 @@ export const F1: React.FC = () => {
           <polygon points={`420,860 660,860 1080,${1920} 0,1920`} fill="#D6EEF8" opacity={0.06 * ph} />
           <g transform={`translate(540 ${1080 + (1 - ph) * 700}) rotate(${(1 - ph) * 12})`}>
             <FlatPhone w={380}>
-              <rect x={-170} y={-360} width={340} height={720} fill="#2B2F38" />
-              <g transform="translate(0 -20) scale(0.56)">
-                <FlatEye blink={blink} lookX={Math.sin(f / 14) * 30} />
+              <rect x={-170} y={-360} width={340} height={720} fill="#0B1524" />
+              <g transform="translate(-200 -140)">
+                <Eye id="p1" width={400} blink={blink} lookX={Math.sin(f / 14) * 20} />
               </g>
+              <rect x={-120} y={150} width={240} height={14} rx={7} fill="#1E3350" />
+              <rect x={-120} y={185} width={160} height={14} rx={7} fill="#1E3350" />
             </FlatPhone>
           </g>
           {/* hand */}
           <g opacity={ph}>
-            <ellipse cx={385} cy={1250 + (1 - ph) * 700} rx={60} ry={95} fill={P.skin} />
-            <ellipse cx={700} cy={1300 + (1 - ph) * 700} rx={55} ry={80} fill={P.skin} />
+
           </g>
         </Cam>
       </Room>
@@ -122,17 +124,13 @@ export const F3: React.FC<{o: number}> = ({o}) => {
   const blink = blinkAt(g, [10.1, 10.8, 11.5, 13.9, 16.9]);
   const dry = interpolate(t, [14.8, 17.6], [0, 1], clamp);
   const red = interpolate(t, [15.5, 18], [0, 0.8], clamp);
-  const tear = 1 - interpolate(t, [14.5, 17], [0, 0.9], clamp);
-  const counter = Math.min(5, Math.floor(interpolate(t, [10.8, 14.2], [0, 6], clamp)));
+    const counter = Math.min(5, Math.floor(interpolate(t, [10.8, 14.2], [0, 6], clamp)));
   return (
     <AbsoluteFill>
       <Room>
         <Cam k={[[0, 1.25, 540, 960], [90, 1.05, 540, 960], [260, 1.15, 540, 960]]}>
-          <ellipse cx={540} cy={960} rx={560} ry={420} fill={P.skin} />
-          <path d="M 120 760 Q 540 520 960 760" stroke={P.skinSh} strokeWidth={14} fill="none" strokeLinecap="round" />
-          <path d="M 170 640 Q 540 470 900 620" stroke={P.hair} strokeWidth={46} fill="none" strokeLinecap="round" />
-          <g transform="translate(540 960) scale(1.45)">
-            <FlatEye blink={blink} red={red} dry={dry} tear={tear} lookX={Math.sin(g / 30) * 10} />
+          <g transform="translate(-20 630)">
+            <Eye id="e3" width={1120} blink={blink} redness={red} dryness={dry * 0.9} lookX={Math.sin(g / 30) * 10} pupil={0.9} />
           </g>
           {/* evaporating droplets */}
           {Array.from({length: 12}, (_, i) => {
@@ -164,7 +162,7 @@ export const F3: React.FC<{o: number}> = ({o}) => {
           size={136}
           items={[
             {t: 'КӨЗ ҚҰРҒАЙДЫ', at: sec(16.74) - o},
-            {t: 'ЖАЙСЫЗДЫҚ', at: sec(17.22) - o, color: '#fff'},
+            {t: 'ЖАЙСЫЗДЫҚ', at: sec(17.22) - o, color: P.teal},
           ]}
         />
       </Top>
@@ -185,10 +183,10 @@ export const F3: React.FC<{o: number}> = ({o}) => {
           <div
             key={i}
             style={{
-              width: 64,
-              height: 64,
+              width: 28,
+              height: 28,
               borderRadius: 999,
-              background: i < counter ? P.yel : 'rgba(255,255,255,0.15)',
+              background: i < counter ? P.teal : 'rgba(255,255,255,0.15)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -196,7 +194,7 @@ export const F3: React.FC<{o: number}> = ({o}) => {
               transform: `scale(${i === counter - 1 ? 1.15 : 1})`,
             }}
           >
-            {i < counter ? '👁' : ''}
+            
           </div>
         ))}
       </div>
@@ -217,7 +215,7 @@ export const F4: React.FC<{o: number}> = ({o}) => {
   return (
     <AbsoluteFill>
       <Room>
-        <Cam k={[[0, 1.6, 470, 900], [180, 1.9, 450, 880]]}>
+        <Cam k={[[0, 1.4, 480, 920], [180, 1.6, 460, 900]]}>
           <g style={{filter: blur > 0.05 ? `blur(${blur * 6}px)` : undefined}}>
             <g transform={`translate(560 1240) scale(1.25) rotate(${wobble})`}>
               <Person tilt={-4} tired={tired} red={tired * 0.9} blink={blinkAt(g, [19.3, 22.95])} phone={false} armsDown smile={0.1} />
@@ -228,31 +226,25 @@ export const F4: React.FC<{o: number}> = ({o}) => {
             <FlatPhone w={120} scroll={g * 4} />
           </g>
           <line x1={262} y1={880} x2={262 + 140 * phoneIn} y2={880} stroke={P.yel} strokeWidth={5} strokeDasharray="12 10" opacity={phoneIn} />
-          {/* headache */}
-          {[0, 1].map((i) => (
-            <g key={i} transform={`translate(${640 + i * 60} ${700 - i * 50}) rotate(${i * 25})`}>
-              <Lightning s={0.9 + 0.15 * Math.sin(g / 3 + i)} o={ache} />
-            </g>
-          ))}
-          {/* dizzy circles */}
-          {[0, 1, 2].map((i) => (
-            <circle key={i} cx={460 + Math.cos(g / 8 + i * 2.1) * 120} cy={640 + Math.sin(g / 8 + i * 2.1) * 30} r={9} fill={P.yel} opacity={ache} />
-          ))}
+          {/* headache: pulse rings at temple */}
+          {[0, 1, 2].map((i) => {
+            const p = ((g + i * 10) % 30) / 30;
+            return <circle key={i} cx={610} cy={780} r={30 + p * 110} fill="none" stroke={P.red} strokeWidth={4} opacity={ache * (1 - p) * 0.8} />;
+          })}
         </Cam>
       </Room>
       <Top>
         <Script text="Ұзақ уақыт жақын қашықтыққа қарау" start={6} size={50} />
         <BigSwap
           size={124}
-          echo
           items={[
             {t: 'ЖАҚЫН ҚАШЫҚТЫҚ', at: sec(19.74) - o},
             {t: 'КӨЗ ШАРШАЙДЫ', at: sec(21.5) - o},
-            {t: 'БАС АУЫРАДЫ', at: sec(22.3) - o, color: '#fff'},
+            {t: 'БАС АУЫРАДЫ', at: sec(22.3) - o, color: P.teal},
           ]}
         />
       </Top>
-      <AbsoluteFill style={{boxShadow: `inset 0 0 ${180 + Math.sin(g / 5) * 60}px rgba(240,84,90,${ache * 0.35})`}} />
+      <AbsoluteFill style={{boxShadow: `inset 0 0 ${180 + Math.sin(g / 5) * 60}px rgba(229,88,93,${ache * 0.22})`}} />
     </AbsoluteFill>
   );
 };
@@ -307,7 +299,7 @@ export const F5: React.FC<{o: number}> = ({o}) => {
             </React.Fragment>
           ))}
         </div>
-        <Big text="ЕРЕЖЕСІ" start={sec(26.54) - o} size={110} color="#fff" echo={false} />
+        <Big text="ЕРЕЖЕСІ" start={sec(26.54) - o} size={110} color={P.teal} echo={false} />
       </div>
       {/* phase B: three steps */}
       <div style={{position: 'absolute', top: 210, left: 40, right: 40, opacity: scene}}>
@@ -431,7 +423,7 @@ export const F7: React.FC<{o: number}> = ({o}) => {
         <Script text="Офтальмолог қабылдауына жазылыңыз" start={sec(40.5) - o} size={52} />
       </div>
       <div style={{position: 'absolute', top: 1070, left: 40, right: 40}}>
-        <Big text={'КӨЗ САУЛЫҒЫҢЫЗДЫ\nТЕКСЕРТІҢІЗ!'} start={sec(41.66) - o} size={92} color="#fff" echo={false} />
+        <Big text={'КӨЗ САУЛЫҒЫҢЫЗДЫ\nТЕКСЕРТІҢІЗ!'} start={sec(41.66) - o} size={92} color={P.teal} echo={false} />
       </div>
     </AbsoluteFill>
   );

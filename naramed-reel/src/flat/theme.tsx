@@ -1,31 +1,32 @@
 import React from 'react';
 import {interpolate, spring, useCurrentFrame, useVideoConfig, Easing} from 'remotion';
-import '@fontsource/oswald/700.css';
-import '@fontsource/bad-script/400.css';
+import '@fontsource/montserrat/500.css';
+import '@fontsource/montserrat/600.css';
+import '@fontsource/montserrat/800.css';
 
 export const P = {
-  bg: '#2B2F38',
-  bg2: '#23262D',
-  bg3: '#353A45',
-  beam: 'rgba(255,255,255,0.07)',
-  skin: '#F2A07B',
-  skinSh: '#D9835F',
-  hair: '#1C1D22',
-  shirt: '#3F8FD8',
-  shirtSh: '#2F74B5',
-  phone: '#15171C',
-  screen: '#D6EEF8',
-  yel: '#FFE11A',
-  teal: '#2EC4C9',
-  tealD: '#1B8E96',
-  red: '#F0545A',
-  white: '#F4F6F8',
-  wood: '#4A4F5C',
+  bg: '#0F1B2D',
+  bg2: '#0B1524',
+  bg3: '#1A2A40',
+  beam: 'rgba(255,255,255,0.05)',
+  skin: '#D8A68E',
+  skinSh: '#B8846D',
+  hair: '#3B2C26',
+  shirt: '#3A5878',
+  shirtSh: '#2D4762',
+  phone: '#0B111B',
+  screen: '#CFE6F2',
+  yel: '#2FC6D3',
+  teal: '#2FC6D3',
+  tealD: '#1A8F9A',
+  red: '#E5585D',
+  white: '#F2F5F8',
+  wood: '#22344B',
 };
 
-export const BIG = "'Oswald', 'DejaVu Sans Condensed', sans-serif";
-export const SCRIPT = "'Bad Script', cursive";
-export const SANS = "'Inter', 'DejaVu Sans', sans-serif";
+export const BIG = "'Montserrat', 'Inter', sans-serif";
+export const SCRIPT = "'Montserrat', 'Inter', sans-serif";
+export const SANS = "'Montserrat', 'Inter', sans-serif";
 
 export const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 export const ease = Easing.bezier(0.22, 1, 0.36, 1);
@@ -51,13 +52,16 @@ export const Script: React.FC<{text: string; start: number; size?: number; style
     <div
       style={{
         fontFamily: SCRIPT,
-        fontSize: size,
-        color: '#fff',
+        fontWeight: 600,
+        fontSize: size * 0.62,
+        letterSpacing: size * 0.06,
+        textTransform: 'uppercase',
+        color: P.teal,
         textAlign: 'center',
-        lineHeight: 1.15,
+        lineHeight: 1.3,
+        marginBottom: 14,
         opacity: o,
         clipPath: `inset(-20% ${100 - p * 100}% -20% 0)`,
-        textShadow: '0 3px 0 rgba(0,0,0,0.35)',
         ...style,
       }}
     >
@@ -71,21 +75,21 @@ export const Big: React.FC<{text: string; start: number; size?: number; color?: 
   text,
   start,
   size = 150,
-  color = P.yel,
+  color = '#FFFFFF',
   style,
   echo = false,
   out,
 }) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
-  const s = spring({frame: f - start, fps, config: {damping: 11, stiffness: 170, mass: 0.6}});
+  const s = spring({frame: f - start, fps, config: {damping: 20, stiffness: 120, mass: 0.8}});
   const o = ramp(f, start, start + 3) * (out !== undefined ? 1 - ramp(f, out, out + 5) : 1);
   const base: React.CSSProperties = {
     fontFamily: BIG,
-    fontWeight: 700,
-    fontSize: size,
-    lineHeight: 0.98,
-    letterSpacing: -size * 0.01,
+    fontWeight: 800,
+    fontSize: size * 0.72,
+    lineHeight: 1.08,
+    letterSpacing: -size * 0.005,
     textTransform: 'uppercase',
     textAlign: 'center',
     color,
@@ -112,9 +116,9 @@ export const Big: React.FC<{text: string; start: number; size?: number; color?: 
         style={{
           ...base,
           position: 'relative',
-          transform: `scale(${1.35 - 0.35 * s})`,
-          filter: s < 0.9 ? `blur(${(0.9 - s) * 14}px)` : undefined,
-          textShadow: `0 6px 0 rgba(0,0,0,0.28), 0 0 40px ${color === P.yel ? 'rgba(255,225,26,0.35)' : 'rgba(255,255,255,0.2)'}`,
+          transform: `translateY(${(1 - s) * 40}px)`,
+          filter: s < 0.9 ? `blur(${(0.9 - s) * 8}px)` : undefined,
+          textShadow: '0 4px 24px rgba(0,0,0,0.35)',
         }}
       >
         {text}
