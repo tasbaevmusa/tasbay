@@ -184,6 +184,42 @@ def pill():
     return {'w': w, 'h': h, 'mask': mask, 'tint': Image.new('RGBA', (w, h), (70, 12, 45, 255)), 'fg': fg}
 PILL = pill(); PILL_Y = 1075
 
+# ---------- camera zoom ----------
+# 0-10 s: slow push-in. Then every ~7 s the camera smoothly switches between
+# a close and a wide framing (snapped to the nearest pause in speech when one
+# is within 1 s), with a gentle drift during each hold so it never freezes.
+INTRO_END = 10.0; INTRO_Z = 1.12
+Z_IN, Z_OUT, DRIFT, TRANS = 1.17, 1.0, 0.025, 1.1
+ANCHOR = (360, 430)  # face
+PAUSES = [s['start'] for s in segs]
+SWITCHES = []
+t = INTRO_END + 7
+while t < SRC_DUR - 2:
+    near = min(PAUSES, key=lambda p: abs(p - t))
+    SWITCHES.append(near if abs(near - t) <= 1.0 else t); t += 7
+def ease_io(x): x = max(0, min(1, x)); return x * x * x * (x * (x * 6 - 15) + 10)
+def zlevel(t):
+    if t <= INTRO_END:
+        return 1 + (INTRO_Z - 1) * ease_io(t / INTRO_END)
+    # hold levels: intro hold is close (continues from intro), then alternate
+    bounds = [INTRO_END] + SWITCHES + [DUR]
+    levels = [INTRO_Z] + [(Z_OUT if i % 2 == 0 else Z_IN) for i in range(len(SWITCHES))]
+    def at(i, tt):  # level of hold i at time tt incl. slow drift
+        a, b = bounds[i], bounds[i + 1]
+        return levels[i] + DRIFT * ease_io((tt - a) / max(1e-6, b - a))
+    for i in range(len(levels)):
+        if bounds[i] <= t < bounds[i + 1] or i == len(levels) - 1:
+            if i > 0 and t < bounds[i] + TRANS:
+                p = ease_io((t - bounds[i]) / TRANS)
+                return at(i - 1, bounds[i]) * (1 - p) + at(i, t) * p
+            return at(i, t)
+def zoom(frame, t):
+    z = zlevel(t)
+    if z <= 1.0005: return frame.copy()
+    w, h = W / z, H / z
+    x0 = min(max(ANCHOR[0] - w / 2, 0), W - w); y0 = min(max(ANCHOR[1] - h * 0.40, 0), H - h)
+    return frame.resize((W, H), Image.BICUBIC, box=(x0, y0, x0 + w, y0 + h))
+
 # ---------- animation ----------
 def ease_out(x): x = max(0, min(1, x)); return 1 - (1 - x) ** 3
 def back(x):
@@ -223,7 +259,7 @@ def draw(frame, t):
                 else: im = img
                 im = put_alpha(im, a)
                 ov.alpha_composite(im, (int(x + img.width / 2 - im.width / 2), int(y + img.height / 2 - im.height / 2)))
-    frame = frame.copy()
+    frame = zoom(frame, t)
     for t0, t1, its in lists:
         if not (t0 - 0.1 <= t < t1 + 0.3): continue
         out = 1 - ease_out((t - t1) / 0.3) if t >= t1 else 1
