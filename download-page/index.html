@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Видео для Reels</title>
-<meta name="claude:search" content="Страница для скачивания готового вертикального видео: плеер с роликом и большая кнопка «Скачать видео». Розово-белое оформление, видео по центру, подсказка как сохранить ролик на iPhone в Фото.">
+<meta name="claude:search" content="Страница для скачивания готового вертикального видео и четырёх картинок для сторис: плеер с роликом, кнопка «Скачать видео», ниже сторис с кнопкой скачивания под каждой. Розовое оформление, подсказка как сохранить файлы на iPhone в Фото.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -27,6 +27,11 @@ button:focus-visible,.alt:focus-visible{outline:3px solid var(--ink);outline-off
 ol{margin:0;padding-inline-start:1.3em;color:var(--muted);font-size:15px}
 .bar{height:6px;border-radius:6px;background:color-mix(in srgb,var(--pink) 18%,transparent);overflow:hidden;display:none}
 .bar i{display:block;height:100%;width:0;background:var(--pink)}
+h2{font-size:26px;line-height:1.1;font-weight:900;margin:22px 0 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.st{display:grid;gap:8px}
+.st img{width:100%;aspect-ratio:9/16;border-radius:16px;display:block;box-shadow:0 10px 30px -14px rgba(232,40,138,.6)}
+.st button{font-size:15px;min-height:46px;border-radius:12px;padding:0 10px}
 </style>
 </head>
 <body>
@@ -44,6 +49,10 @@ ol{margin:0;padding-inline-start:1.3em;color:var(--muted);font-size:15px}
     <li>На iPhone откроется меню «Поделиться» — выберите «Сохранить видео», ролик появится в «Фото».</li>
     <li>Если кнопка не сработала — «Открыть видео отдельно», затем «Поделиться» → «Сохранить видео».</li>
   </ol>
+  <h2>Сторис — 4 картинки</h2>
+  <p>1080×1920, PNG. Нажмите «Скачать» под картинкой и выберите «Сохранить изображение».</p>
+  <div class="grid" id="stories"></div>
+  <div id="msg2" role="status" style="min-height:1.5em;font-size:15px;text-align:center"></div>
 </main>
 <script>
 {
@@ -85,6 +94,25 @@ ol{margin:0;padding-inline-start:1.3em;color:var(--muted);font-size:15px}
         : c === 'host_unavailable' ? 'Это приложение не умеет сохранять файлы — откройте страницу в Safari.'
         : 'Не получилось скачать — нажмите «Открыть видео отдельно».';
     } finally { btn.disabled = false; bar.style.display = 'none'; }
+  });
+
+  const msg2 = document.getElementById('msg2');
+  const box = document.getElementById('stories');
+  box.innerHTML = [1, 2, 3, 4].map(i => `<div class="st"><img src="story_${i}.png" alt="Сторис ${i}" loading="lazy"><button type="button" data-i="${i}">Скачать ${i}</button></div>`).join('');
+  box.addEventListener('click', async e => {
+    const b = e.target.closest('button[data-i]'); if (!b) return;
+    b.disabled = true;
+    try {
+      const downloads = await window.claude?.use?.('downloads');
+      if (!downloads) { msg2.textContent = 'Здесь кнопка недоступна — удерживайте палец на картинке и выберите «Сохранить».'; return; }
+      const r = await fetch('story_' + b.dataset.i + '.png'); if (!r.ok) throw new Error();
+      await downloads.save({ filename: 'damed_story_' + b.dataset.i + '.png', data: await r.blob() });
+      msg2.textContent = 'Сторис ' + b.dataset.i + ' сохранена.';
+    } catch (err) {
+      const c = err && err.code;
+      msg2.textContent = c === 'declined' ? 'Сохранение отменено.' : c === 'rate_limited' ? 'Подождите пару секунд и нажмите ещё раз.'
+        : 'Не получилось — удерживайте палец на картинке и выберите «Сохранить».';
+    } finally { b.disabled = false; }
   });
 
   fetch('video.mp4', { method: 'HEAD' }).then(r => {
