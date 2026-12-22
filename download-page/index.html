@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Видео для Reels</title>
+<meta name="claude:search" content="Страница для скачивания готового вертикального видео: плеер с роликом и большая кнопка «Скачать видео». Розово-белое оформление, видео по центру, подсказка как сохранить ролик на iPhone в Фото.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff5fa,#1c0a14);--ink:light-dark(#2a0b1c,#fbe9f3);--muted:light-dark(#7a4a63,#d9a9c3);--pink:#e8288a;--pink2:#ff6fbf;--card:light-dark(#ffffff,#2b1220)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
+main{max-width:520px;margin:0 auto;padding:24px 16px 48px;display:grid;gap:18px}
+h1{font-size:32px;line-height:1.05;font-weight:900;margin:4px 0 0}
+p{margin:0;color:var(--muted)}
+.player{background:#000;border-radius:22px;overflow:hidden;box-shadow:0 18px 50px -18px rgba(232,40,138,.55)}
+video{display:block;width:100%;aspect-ratio:9/16;max-height:72vh;margin:0 auto;background:#000}
+button,.alt{font:700 18px/1 Montserrat,system-ui,sans-serif;border:0;border-radius:16px;min-height:58px;padding:0 20px;cursor:pointer;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:10px}
+button{background:linear-gradient(180deg,var(--pink2),var(--pink));color:#fff;box-shadow:0 10px 26px -10px rgba(232,40,138,.8)}
+button:disabled{opacity:.6;cursor:progress}
+button:focus-visible,.alt:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.alt{background:var(--card);color:var(--ink);font-size:16px;min-height:50px;border:1.5px solid color-mix(in srgb,var(--pink) 40%,transparent)}
+#msg{min-height:1.5em;font-size:15px;text-align:center}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--muted)}
+ol{margin:0;padding-inline-start:1.3em;color:var(--muted);font-size:15px}
+.bar{height:6px;border-radius:6px;background:color-mix(in srgb,var(--pink) 18%,transparent);overflow:hidden;display:none}
+.bar i{display:block;height:100%;width:0;background:var(--pink)}
+</style>
+</head>
+<body>
+<main>
+  <h1>Видео готово</h1>
+  <p>Ролик с субтитрами, плавным зумом и музыкой. 720×1280, 96 секунд.</p>
+  <div class="player"><video id="v" src="video.mp4" controls playsinline preload="metadata"></video></div>
+  <button id="dl" type="button">Скачать видео</button>
+  <div class="bar" id="bar"><i id="fill"></i></div>
+  <div id="msg" role="status"></div>
+  <a class="alt" id="open" href="video.mp4" target="_blank" rel="noopener">Открыть видео отдельно</a>
+  <div class="meta"><span>Формат: MP4 (H.264 + AAC)</span><span id="size"></span></div>
+  <ol>
+    <li>Нажмите «Скачать видео».</li>
+    <li>На iPhone откроется меню «Поделиться» — выберите «Сохранить видео», ролик появится в «Фото».</li>
+    <li>Если кнопка не сработала — «Открыть видео отдельно», затем «Поделиться» → «Сохранить видео».</li>
+  </ol>
+</main>
+<script>
+{
+  const btn = document.getElementById('dl'), msg = document.getElementById('msg');
+  const bar = document.getElementById('bar'), fill = document.getElementById('fill');
+  const NAME = 'video_reels.mp4';
+  let blob = null;
+
+  async function load() {
+    const r = await fetch('video.mp4');
+    if (!r.ok) throw new Error('fetch ' + r.status);
+    const total = +r.headers.get('Content-Length') || 0;
+    if (!r.body || !total) return await r.blob();
+    const rd = r.body.getReader(); const parts = []; let got = 0;
+    bar.style.display = 'block';
+    for (;;) {
+      const { done, value } = await rd.read();
+      if (done) break;
+      parts.push(value); got += value.length;
+      fill.style.width = Math.round(got / total * 100) + '%';
+      msg.textContent = 'Загрузка: ' + (got / 1048576).toFixed(1) + ' из ' + (total / 1048576).toFixed(1) + ' МБ';
+    }
+    return new Blob(parts, { type: 'video/mp4' });
+  }
+
+  btn.addEventListener('click', async () => {
+    btn.disabled = true;
+    try {
+      const downloads = await window.claude?.use?.('downloads');
+      if (!downloads) { msg.textContent = 'Здесь кнопка недоступна — нажмите «Открыть видео отдельно».'; return; }
+      if (!blob) blob = await load();
+      msg.textContent = 'Подтвердите сохранение…';
+      await downloads.save({ filename: NAME, data: blob });
+      msg.textContent = 'Готово! Видео сохранено.';
+    } catch (e) {
+      const c = e && e.code;
+      msg.textContent = c === 'declined' ? 'Сохранение отменено.'
+        : c === 'rate_limited' ? 'Подождите пару секунд и нажмите ещё раз.'
+        : c === 'host_unavailable' ? 'Это приложение не умеет сохранять файлы — откройте страницу в Safari.'
+        : 'Не получилось скачать — нажмите «Открыть видео отдельно».';
+    } finally { btn.disabled = false; bar.style.display = 'none'; }
+  });
+
+  fetch('video.mp4', { method: 'HEAD' }).then(r => {
+    const n = +r.headers.get('Content-Length');
+    if (n) document.getElementById('size').textContent = 'Размер: ' + (n / 1048576).toFixed(1) + ' МБ';
+  }).catch(() => {});
+}
+</script>
+</body>
+</html>

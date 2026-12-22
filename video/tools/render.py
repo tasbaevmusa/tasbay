@@ -240,12 +240,12 @@ def grade(frame):
     # gentle skin smoothing (edge-preserving) in the face region only
     sub = a[RY0:RY1, RX0:RX1]
     sm = cv2.bilateralFilter(sub, 0, 22, 5).astype(np.float32) / 255
-    m = skin[RY0:RY1, RX0:RX1] * 0.55
+    m = skin[RY0:RY1, RX0:RX1] * 0.35
     f[RY0:RY1, RX0:RX1] = f[RY0:RY1, RX0:RX1] * (1 - m) + sm * m
     # brighten the face a little (lift toward white, keeps highlights from clipping)
-    f = f + skin * 0.13 * (1 - f) * (0.6 + 0.4 * f)
+    f = f + skin * 0.085 * (1 - f) * (0.6 + 0.4 * f)
     # global: slight lift, soft contrast, a touch of warmth
-    f = f ** 0.96
+    f = f ** 0.975
     f = f * 0.88 + (0.5 - 0.5 * np.cos(np.pi * np.clip(f, 0, 1))) * 0.12
     f[..., 0] *= 1.015; f[..., 2] *= 0.985
     return Image.fromarray((np.clip(f, 0, 1) * 255 + 0.5).astype(np.uint8), 'RGB')
@@ -317,7 +317,7 @@ dec = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', SRC, '-vf', f'fps={FPS},t
                         '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
 enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
                         '-i', SRC, '-map', '0:v', '-map', '1:a', '-af', 'apad', '-t', f'{DUR:.2f}',
-                        '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', '-profile:v', 'high',
+                        '-c:v', 'libx264', '-preset', 'slow', '-crf', '19', '-tune', 'film', '-pix_fmt', 'yuv420p', '-profile:v', 'high',
                         '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', OUT], stdin=subprocess.PIPE)
 n = 0; FS = W * H * 3
 while True:
